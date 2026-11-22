@@ -1,0 +1,61 @@
+---
+import { postSlug, tagSlug, formatDate, type Post } from '../lib/posts';
+
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+const { title, date, description, tags } = post.data;
+---
+
+<article class="card panel">
+  <p class="date">{formatDate(date)}</p>
+  <h2 class="title">
+    <a href={`/posts/${postSlug(post)}/`} data-sfx="click">{title}</a>
+  </h2>
+  {description && <p class="desc">{description}</p>}
+  {
+    tags.length > 0 && (
+      <div class="tags">
+        {tags.map((tag) => (
+          <a class="tag" href={`/tags/${tagSlug(tag)}/`}>
+            #{tag}
+          </a>
+        ))}
+      </div>
+    )
+  }
+</article>
+
+<style>
+  .card {
+    padding: 1.1rem 1.25rem 0.8rem;
+    margin-bottom: 1.25rem;
+    transition: box-shadow 0.15s, transform 0.15s;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 22px rgba(255, 42, 109, 0.35);
+  }
+  .date {
+    margin: 0;
+    font-family: var(--font-lcd);
+    font-size: 1.2rem;
+    color: var(--magenta);
+  }
+  .title {
+    margin: 0.2rem 0 0.4rem;
+    font-size: 1.35rem;
+  }
+  .title a {
+    color: var(--text);
+    text-decoration: none;
+  }
+  .title a:hover {
+    color: var(--pink);
+  }
+  .desc {
+    margin: 0 0 0.6rem;
+    color: var(--muted);
+  }
+</style>

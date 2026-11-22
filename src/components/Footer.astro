@@ -1,0 +1,28 @@
+---
+import { AUTHOR } from '../consts';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <p>© {year} {AUTHOR} · <a href="/links/">Other projects</a></p>
+  <p class="rewind">BE KIND · REWIND</p>
+</footer>
+
+<style>
+  .site-footer {
+    text-align: center;
+    padding: 1.5rem 1rem 2rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+    border-top: 1px solid rgba(211, 0, 197, 0.4);
+  }
+  .site-footer p {
+    margin: 0.25rem 0;
+  }
+  .rewind {
+    font-family: var(--font-lcd);
+    font-size: 1.1rem;
+    letter-spacing: 0.3em;
+    color: var(--magenta);
+  }
+</style>

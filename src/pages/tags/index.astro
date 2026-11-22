@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getPosts, getTags } from '../../lib/posts';
+
+const tags = getTags(await getPosts());
+---
+
+<Base title="Tags" description="Browse Braindrip posts by tag.">
+  <h1 class="chrome heading">Tags</h1>
+  {tags.length === 0 && <p>No tags yet.</p>}
+  <div class="cloud">
+    {
+      tags.map(({ tag, slug, count }) => (
+        <a class="tag" href={`/tags/${slug}/`} data-sfx="click">
+          #{tag} <span class="count">({count})</span>
+        </a>
+      ))
+    }
+  </div>
+</Base>
+
+<style>
+  .heading {
+    text-align: center;
+    font-size: 2.4rem;
+  }
+  .cloud {
+    text-align: center;
+  }
+  .cloud .tag {
+    font-size: 1.4rem;
+  }
+  .count {
+    color: var(--cyan);
+  }
+</style>

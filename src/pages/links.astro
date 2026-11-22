@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import { PROJECT_LINKS } from '../consts';
+---
+
+<Base title="Links" description="Other projects by Michael (Papabread).">
+  <h1 class="chrome heading">Links</h1>
+  <p class="intro">Other things I build and run. Edit this list in <code>src/consts.ts</code>.</p>
+  <ul class="links">
+    {
+      PROJECT_LINKS.map((link) => (
+        <li class="panel">
+          <a href={link.url} target="_blank" rel="noopener" data-sfx="click">
+            {link.name} ↗
+          </a>
+          <p>{link.blurb}</p>
+        </li>
+      ))
+    }
+  </ul>
+</Base>
+
+<style>
+  .heading {
+    text-align: center;
+    font-size: 2.4rem;
+  }
+  .intro {
+    text-align: center;
+    color: var(--muted);
+  }
+  .links {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+  .links li {
+    padding: 1rem 1.25rem;
+  }
+  .links a {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+  .links p {
+    margin: 0.3rem 0 0;
+    color: var(--muted);
+  }
+</style>

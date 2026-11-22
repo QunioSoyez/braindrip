@@ -1,0 +1,137 @@
+---
+import { SITE_TITLE, SITE_TAGLINE } from '../consts';
+import SoundToggle from './SoundToggle.astro';
+
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/', label: 'Home' },
+  { href: '/tags/', label: 'Tags' },
+  { href: '/links/', label: 'Links' },
+];
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<header class="site-header">
+  <div class="sun" aria-hidden="true"></div>
+  <div class="grid" aria-hidden="true"></div>
+
+  <div class="brand">
+    <a href="/" class="brand-link" aria-label={`${SITE_TITLE} home`}>
+      <img src="/logo-neon.svg" alt="" width="96" height="93" class="logo" />
+      <span class="chrome wordmark">BRAINDRIP</span>
+    </a>
+    <p class="tagline">{SITE_TAGLINE}</p>
+  </div>
+
+  <nav class="nav" aria-label="Main">
+    {
+      nav.map((item) => (
+        <a href={item.href} class:list={['nav-link', { active: isActive(item.href) }]} data-sfx="click">
+          {item.label}
+        </a>
+      ))
+    }
+    <SoundToggle />
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    position: relative;
+    overflow: hidden;
+    padding: 2.25rem 1rem 0;
+    text-align: center;
+    border-bottom: 2px solid var(--pink);
+    box-shadow: 0 4px 24px rgba(255, 42, 109, 0.35);
+  }
+  /* Outrun sunset */
+  .sun {
+    position: absolute;
+    left: 50%;
+    bottom: 38px;
+    width: 340px;
+    height: 170px;
+    transform: translateX(-50%);
+    border-radius: 170px 170px 0 0;
+    background: linear-gradient(180deg, var(--yellow) 0%, var(--orange) 40%, var(--pink) 75%, var(--magenta) 100%);
+    -webkit-mask: repeating-linear-gradient(180deg, #000 0 14px, transparent 14px 18px);
+    mask: repeating-linear-gradient(180deg, #000 0 14px, transparent 14px 18px);
+    opacity: 0.35;
+    filter: blur(0.3px);
+  }
+  /* Perspective grid floor */
+  .grid {
+    position: absolute;
+    left: -50%;
+    right: -50%;
+    bottom: 0;
+    height: 60px;
+    background-image:
+      linear-gradient(rgba(255, 42, 109, 0.8) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 42, 109, 0.8) 1px, transparent 1px);
+    background-size: 40px 14px;
+    transform: perspective(120px) rotateX(55deg);
+    transform-origin: bottom;
+    animation: grid-scroll 1.6s linear infinite;
+    opacity: 0.6;
+  }
+  @keyframes grid-scroll {
+    to {
+      background-position: 0 14px;
+    }
+  }
+  .brand {
+    position: relative;
+  }
+  .brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    text-decoration: none;
+  }
+  .brand-link:hover {
+    text-shadow: none;
+  }
+  .logo {
+    width: clamp(56px, 12vw, 96px);
+    height: auto;
+    filter: drop-shadow(0 0 8px rgba(5, 217, 232, 0.7)) drop-shadow(0 0 16px rgba(211, 0, 197, 0.5));
+  }
+  .wordmark {
+    font-size: clamp(2rem, 8vw, 3.75rem);
+    line-height: 1;
+  }
+  .tagline {
+    margin: 0.5rem 0 0;
+    font-family: var(--font-lcd);
+    font-size: 1.35rem;
+    color: var(--cyan);
+    text-shadow: 0 0 6px rgba(5, 217, 232, 0.7);
+  }
+  .nav {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem 1.25rem;
+    padding: 1.25rem 0 4.5rem;
+  }
+  .nav-link {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--text);
+    padding: 0.35rem 0.2rem;
+    border-bottom: 2px solid transparent;
+  }
+  .nav-link.active,
+  .nav-link:hover {
+    color: var(--pink);
+    border-bottom-color: var(--pink);
+    text-shadow: 0 0 8px rgba(255, 42, 109, 0.8);
+  }
+</style>

@@ -1,0 +1,177 @@
+---
+// Tape-deck navigation for a post.
+// ⏪ older post · ⏏ eject (home) · ⏩ newer post
+interface Link {
+  href: string;
+  title: string;
+}
+interface Props {
+  older?: Link;
+  newer?: Link;
+  track: number; // 1-based position, oldest = 1
+  total: number;
+}
+
+const { older, newer, track, total } = Astro.props;
+const pad = (n: number) => String(n).padStart(3, '0');
+---
+
+<nav class="deck" aria-label="Post navigation">
+  <div class="cassette" aria-hidden="true">
+    <span class="reel"></span>
+    <span class="window"></span>
+    <span class="reel"></span>
+  </div>
+
+  <div class="lcd" aria-label={`Post ${track} of ${total}`}>
+    <span class="lcd-label">TRACK</span>
+    <span class="lcd-count">{pad(track)}/{pad(total)}</span>
+  </div>
+
+  <div class="buttons">
+    {
+      older ? (
+        <a class="btn" href={older.href} title={`Older: ${older.title}`} data-sfx="rewind">
+          <span aria-hidden="true">⏪</span>
+          <span class="sr-only">Older post: {older.title}</span>
+        </a>
+      ) : (
+        <span class="btn disabled" aria-hidden="true">⏪</span>
+      )
+    }
+    <a class="btn eject" href="/" title="Eject (home)" data-sfx="eject">
+      <span aria-hidden="true">⏏</span>
+      <span class="sr-only">Home</span>
+    </a>
+    {
+      newer ? (
+        <a class="btn" href={newer.href} title={`Newer: ${newer.title}`} data-sfx="ffwd">
+          <span aria-hidden="true">⏩</span>
+          <span class="sr-only">Newer post: {newer.title}</span>
+        </a>
+      ) : (
+        <span class="btn disabled" aria-hidden="true">⏩</span>
+      )
+    }
+  </div>
+
+  <div class="titles">
+    <span>{older ? `◀ ${older.title}` : ''}</span>
+    <span>{newer ? `${newer.title} ▶` : ''}</span>
+  </div>
+</nav>
+
+<style>
+  .deck {
+    margin: 3rem 0 1rem;
+    padding: 1.25rem;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #2b2440 0%, #17122a 100%);
+    border: 1px solid #4b3f6e;
+    box-shadow:
+      0 0 0 3px #0d0221,
+      0 0 22px rgba(211, 0, 197, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    display: grid;
+    gap: 1rem;
+    justify-items: center;
+  }
+  .cassette {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    background: #0d0221;
+    border: 1px solid rgba(5, 217, 232, 0.4);
+  }
+  .reel {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 3px solid var(--cyan);
+    background: repeating-conic-gradient(var(--cyan) 0 12deg, transparent 12deg 60deg);
+    box-shadow: 0 0 8px rgba(5, 217, 232, 0.6);
+    animation: spin 3s linear infinite;
+  }
+  .window {
+    width: 80px;
+    height: 18px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #3b2a12, #6b4a1e, #3b2a12);
+    border: 1px solid #000;
+  }
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  .lcd {
+    font-family: var(--font-lcd);
+    font-size: 1.6rem;
+    line-height: 1;
+    color: var(--cyan);
+    background: #031418;
+    padding: 0.35rem 0.8rem;
+    border-radius: 4px;
+    border: 1px solid #0a3a40;
+    text-shadow: 0 0 6px rgba(5, 217, 232, 0.9);
+    display: flex;
+    gap: 0.75rem;
+  }
+  .lcd-label {
+    color: var(--pink);
+    text-shadow: 0 0 6px rgba(255, 42, 109, 0.9);
+  }
+  .buttons {
+    display: flex;
+    gap: 0.6rem;
+  }
+  .btn {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 48px;
+    font-size: 1.4rem;
+    color: #1a1430;
+    text-decoration: none;
+    border-radius: 6px;
+    background: linear-gradient(180deg, #f4f1ff 0%, #c7c0dc 45%, #9a91b5 55%, #d9d3ec 100%);
+    border: 1px solid #000;
+    box-shadow:
+      0 4px 0 #3a3156,
+      0 6px 10px rgba(0, 0, 0, 0.5);
+    transition: transform 0.06s, box-shadow 0.06s;
+  }
+  .btn:hover {
+    color: var(--pink);
+    text-shadow: none;
+    box-shadow:
+      0 4px 0 #3a3156,
+      0 0 14px rgba(255, 42, 109, 0.7);
+  }
+  .btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 #3a3156;
+  }
+  .btn.eject {
+    background: linear-gradient(180deg, #ff7aa4 0%, var(--pink) 50%, #b3124a 100%);
+    color: #fff;
+  }
+  .btn.disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+  .titles {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-family: var(--font-lcd);
+    font-size: 1.1rem;
+    color: var(--muted);
+  }
+  .titles span:last-child {
+    text-align: right;
+  }
+</style>

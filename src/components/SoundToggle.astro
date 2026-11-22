@@ -1,0 +1,94 @@
+---
+// Sound effects are OFF until the visitor turns them on.
+// Drop sound files into /public/sfx/ (see public/sfx/README.txt).
+// Any link or button with data-sfx="name" plays /sfx/name.mp3 when sound is on.
+---
+
+<button type="button" class="sound-toggle" aria-pressed="false" data-sound-toggle>
+  <span class="icon" aria-hidden="true">🔇</span>
+  <span class="label">SFX OFF</span>
+</button>
+
+<style>
+  .sound-toggle {
+    font-family: var(--font-lcd);
+    font-size: 1.1rem;
+    line-height: 1;
+    color: var(--muted);
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(169, 155, 214, 0.5);
+    border-radius: 4px;
+    padding: 0.3rem 0.55rem;
+    cursor: pointer;
+  }
+  .sound-toggle[aria-pressed='true'] {
+    color: var(--cyan);
+    border-color: var(--cyan);
+    box-shadow: 0 0 8px rgba(5, 217, 232, 0.5);
+  }
+</style>
+
+<script>
+  const KEY = 'braindrip-sfx';
+
+  function soundOn(): boolean {
+    try {
+      return localStorage.getItem(KEY) === 'on';
+    } catch {
+      return false;
+    }
+  }
+
+  function setSound(on: boolean) {
+    try {
+      localStorage.setItem(KEY, on ? 'on' : 'off');
+    } catch {
+      /* storage unavailable: setting just won't persist */
+    }
+    render();
+  }
+
+  function render() {
+    const on = soundOn();
+    document.querySelectorAll<HTMLButtonElement>('[data-sound-toggle]').forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(on));
+      btn.querySelector('.icon')!.textContent = on ? '🔊' : '🔇';
+      btn.querySelector('.label')!.textContent = on ? 'SFX ON' : 'SFX OFF';
+    });
+  }
+
+  function play(name: string): Promise<void> {
+    if (!soundOn()) return Promise.resolve();
+    const audio = new Audio(`/sfx/${name}.mp3`);
+    audio.volume = 0.5;
+    // Missing file or autoplay block: fail silently
+    return audio.play().catch(() => {});
+  }
+
+  document.addEventListener('click', (event) => {
+    const target = event.target as HTMLElement;
+
+    if (target.closest('[data-sound-toggle]')) {
+      const turningOn = !soundOn();
+      setSound(turningOn);
+      if (turningOn) play('click');
+      return;
+    }
+
+    const el = target.closest<HTMLElement>('[data-sfx]');
+    if (!el) return;
+    const name = el.dataset.sfx!;
+    if (!soundOn()) return;
+
+    // For links, give the sound a moment to start before navigating
+    if (el instanceof HTMLAnchorElement && el.href && !event.metaKey && !event.ctrlKey) {
+      event.preventDefault();
+      play(name);
+      setTimeout(() => (window.location.href = el.href), 180);
+    } else {
+      play(name);
+    }
+  });
+
+  render();
+</script>

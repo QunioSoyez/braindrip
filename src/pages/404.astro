@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Tape not found">
+  <div class="lost">
+    <h1 class="chrome">404</h1>
+    <p>This tape got eaten by the deck.</p>
+    <p><a href="/" data-sfx="eject">⏏ Eject to home</a></p>
+  </div>
+</Base>
+
+<style>
+  .lost {
+    text-align: center;
+    padding: 2rem 0;
+  }
+  .lost h1 {
+    font-size: 5rem;
+    margin: 0;
+  }
+  .lost p {
+    font-family: var(--font-lcd);
+    font-size: 1.5rem;
+  }
+</style>

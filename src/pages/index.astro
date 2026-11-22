@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import PostCard from '../components/PostCard.astro';
+import { getPosts } from '../lib/posts';
+
+const posts = await getPosts();
+---
+
+<Base>
+  <h1 class="sr-only">Latest posts</h1>
+  {posts.length === 0 && <p>No posts yet. The tape is blank.</p>}
+  {posts.map((post) => <PostCard post={post} />)}
+</Base>

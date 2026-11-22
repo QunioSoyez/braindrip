@@ -1,0 +1,82 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import TapeDeck from '../../components/TapeDeck.astro';
+import { getPosts, postSlug, tagSlug, formatDate, type Post } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts(); // newest first
+  return posts.map((post, i) => {
+    const newer = posts[i - 1];
+    const older = posts[i + 1];
+    const link = (p?: Post) => (p ? { href: `/posts/${postSlug(p)}/`, title: p.data.title } : undefined);
+    return {
+      params: { slug: postSlug(post) },
+      props: {
+        post,
+        newer: link(newer),
+        older: link(older),
+        track: posts.length - i,
+        total: posts.length,
+      },
+    };
+  });
+}
+
+const { post, newer, older, track, total } = Astro.props;
+const { title, date, description, tags, cover, coverAlt } = post.data;
+const { Content } = await render(post);
+---
+
+<Base title={title} description={description}>
+  <article>
+    <header class="post-header">
+      <p class="date">{formatDate(date)}</p>
+      <h1 class="chrome post-title">{title}</h1>
+      {
+        tags.length > 0 && (
+          <div>
+            {tags.map((tag) => (
+              <a class="tag" href={`/tags/${tagSlug(tag)}/`}>
+                #{tag}
+              </a>
+            ))}
+          </div>
+        )
+      }
+    </header>
+
+    {cover && <Image src={cover} alt={coverAlt ?? ''} class="cover" />}
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+
+  <TapeDeck older={older} newer={newer} track={track} total={total} />
+</Base>
+
+<style>
+  .post-header {
+    text-align: center;
+    margin: 1rem 0 2rem;
+  }
+  .date {
+    margin: 0;
+    font-family: var(--font-lcd);
+    font-size: 1.3rem;
+    color: var(--magenta);
+  }
+  .post-title {
+    font-size: clamp(1.8rem, 6vw, 2.8rem);
+    margin: 0.4rem 0 1rem;
+  }
+  .cover {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(5, 217, 232, 0.35);
+  }
+</style>
