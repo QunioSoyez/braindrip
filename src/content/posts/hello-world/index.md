@@ -1,17 +1,15 @@
 ---
 title: Hello, World
-date: 2026-11-20
+date: 2026-11-22
 description: The first drip. Testing the tape deck.
-tags: [meta]
+tags: [general]
 ---
 
-This is the first post on **Braindrip**. Hit ⏩ on the tape deck below to go to the next (newer) post.
+Hello everyone.  I created this site to post random thoughts and ideas.  The site is mostly for me, but it's on the internet for everyone to enjoy or piss on.
 
-## How posts work
+I might post daily, I might post monthly, IDK.  I will post though.
 
-Each post is a folder under `src/content/posts/` with an `index.md` file inside it.
-Put any images for the post in that same folder and link them like this:
-
+## Stay tuned
 ```md
-![Alt text describing the image](./my-photo.jpg)
+![BrainDrip](./braindrip_logo_120.png)
 ```
