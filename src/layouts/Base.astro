@@ -30,6 +30,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:type" content="website" />
     <!-- RSS: when the feed is added, uncomment this line (see README) -->
     <!-- <link rel="alternate" type="application/rss+xml" title="Braindrip" href="/rss.xml" /> -->
+    <!-- Counterscale tracker: served by our own Worker; no SRI hash because tracker.js changes on every Counterscale upgrade -->
+    <script is:inline id="counterscale-script" data-site-id="braindrip" src="https://stats.michaelbarnes.xyz/tracker.js" defer></script> <!-- nosemgrep: html.security.audit.missing-integrity.missing-integrity -->
   </head>
   <body>
     <Header />
