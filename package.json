@@ -15,7 +15,7 @@
     "astro": "^7.4.13"
   },
   "devDependencies": {
-    "wrangler": "^4.166.0"
+    "wrangler": "^4.169.1"
   },
   "allowScripts": {
     "esbuild@0.28.2": true,
